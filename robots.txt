@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://professional-portfolio-v2-git-redesign-v2-aboubakr-portfolio.vercel.app/sitemap.xml

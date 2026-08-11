@@ -1,0 +1,723 @@
+/* Publish-ready stabilization layer for v1.5.
+   It deliberately preserves the existing identity, content, and visual systems. */
+
+html {
+  scroll-padding-top: 82px;
+}
+
+body {
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+
+.language-switcher{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 10px;border:1px solid rgba(56,213,232,.24);border-radius:12px;background:rgba(6,25,38,.72);color:#49dfea}
+.language-switcher select{min-height:38px;border:0;outline:0;color:#eafcff;background:transparent;font:700 .72rem/1 var(--font-body,Inter,sans-serif);letter-spacing:.06em;cursor:pointer}
+.language-switcher option{color:#eafcff;background:#071825}.language-switcher:focus-within{border-color:#2cddeb;box-shadow:0 0 0 3px rgba(44,221,235,.12)}
+html[dir="rtl"] body{font-family:"Noto Kufi Arabic",Inter,sans-serif}
+html[dir="rtl"] :where(p,li,h1,h2,h3,h4,span,small,b,a,button){letter-spacing:normal}
+html[dir="rtl"] .hero-content,html[dir="rtl"] .section-heading,html[dir="rtl"] .console-heading,html[dir="rtl"] .evidence-modal-copy,html[dir="rtl"] .credential-modal>div{text-align:right!important}
+html[dir="rtl"] .hero-hook,html[dir="rtl"] .hero-lead{text-align:right!important;align-self:flex-end!important}
+html[dir="rtl"] .primary-nav,html[dir="rtl"] .hero-actions,html[dir="rtl"] .footer-links{direction:rtl}
+html[dir="rtl"] .hero-name{direction:ltr;text-align:right}
+html[dir="rtl"] .i18n-ltr{direction:ltr!important;unicode-bidi:isolate!important;text-align:left!important;font-family:Inter,sans-serif!important;letter-spacing:normal!important}
+html[dir="rtl"] .tag.i18n-ltr,html[dir="rtl"] .skill-group span.i18n-ltr{display:inline-flex!important;text-align:center!important}
+html[dir="rtl"] p,html[dir="rtl"] li{line-height:1.95!important}
+html[dir="rtl"] .section-heading h2,html[dir="rtl"] .console-heading h2{line-height:1.22!important;letter-spacing:-.025em!important}
+html[dir="rtl"] .hero-hook{line-height:1.32!important;max-width:18ch!important}
+html[dir="rtl"] .hero-lead{line-height:2!important;max-width:62ch!important}
+@media(min-width:901px){
+  html[dir="rtl"] .hero{direction:ltr!important}
+  html[dir="rtl"] .hero-content{direction:rtl!important;text-align:right!important}
+  html[dir="rtl"] .hero-name{direction:ltr!important;text-align:left!important}
+  html[dir="rtl"] .hero-actions{direction:rtl!important}
+}
+@media(max-width:1100px){.language-switcher{margin-left:auto;margin-right:8px}}
+@media(max-width:480px){.language-switcher{padding-inline:7px}.language-switcher>span{display:none}.language-switcher select{font-size:.68rem}}
+
+/* Calm, recruiter-friendly reading hierarchy. */
+.section-heading,
+.console-heading { max-width: 1080px !important; }
+
+.section-heading h2,
+.console-heading h2 {
+  font-size: clamp(2.75rem, 4.45vw, 4rem) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.045em !important;
+  text-wrap: balance;
+}
+
+.section-heading > span,
+.console-heading > span,
+.section-heading > p,
+.console-heading > p { max-width: 72ch; }
+
+.section-heading > span,
+.console-heading > span {
+  font-size: clamp(1rem, 1.15vw, 1.12rem) !important;
+  line-height: 1.7 !important;
+}
+
+.experience-card p,
+.project-card p,
+.pillar p,
+.recommendation-card p,
+.cv-primary p,
+.contact-panel span {
+  max-width: 66ch;
+  line-height: 1.7 !important;
+}
+
+.skill-context,
+.credential-card small {
+  font-size: .92rem !important;
+  line-height: 1.55 !important;
+}
+
+.contact-panel h2 {
+  font-size: clamp(2.75rem, 3.8vw, 3.25rem) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.045em !important;
+  text-wrap: balance;
+}
+
+/* Essential content must never depend on animation initialization. */
+.reveal,
+body:not(.hero-ready) .reveal {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+main > section[id] {
+  scroll-margin-top: 82px;
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 3px solid rgba(44, 221, 235, .9) !important;
+  outline-offset: 4px;
+}
+
+:where(a, button) {
+  touch-action: manipulation;
+}
+
+.hero-name span,
+.hero-ready .hero-name span {
+  contain: paint;
+}
+
+.evidence-modal-media,
+.credential-modal > img {
+  background: #07111b !important;
+}
+
+.evidence-modal-media img,
+.credential-modal > img {
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+@media (max-width: 900px) {
+  html { scroll-padding-top: 68px; }
+  main > section[id] { scroll-margin-top: 68px; }
+
+  .site-header {
+    min-height: 64px !important;
+  }
+
+  .hero {
+    min-height: 0 !important;
+    padding-bottom: 20px !important;
+  }
+
+  .hero-content {
+    padding: 12px 16px 0 !important;
+  }
+
+  .hero-identity-lockup {
+    margin-bottom: 10px !important;
+  }
+
+  .hero-kicker {
+    margin-bottom: 8px !important;
+  }
+
+  .hero-visual {
+    margin-top: 4px !important;
+  }
+
+  .hero-name {
+    margin-top: 8px !important;
+  }
+
+  .hero-hook {
+    margin-top: 6px !important;
+    max-width: 19ch !important;
+    text-align: left !important;
+    align-self: flex-start !important;
+  }
+
+  .hero-lead {
+    max-width: 58ch !important;
+    line-height: 1.65 !important;
+    text-align: left !important;
+  }
+
+  .hero-actions {
+    gap: 12px !important;
+  }
+
+  .section-heading,
+  .console-heading {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .section-heading h2,
+  .console-heading h2 {
+    width: 100% !important;
+    font-size: clamp(2.25rem, 6.2vw, 2.9rem) !important;
+    line-height: 1.05 !important;
+    text-align: left !important;
+  }
+
+  .section-heading > p,
+  .section-heading > span,
+  .console-heading > p,
+  .console-heading > span { text-align: left !important; }
+
+  .contact-panel h2 {
+    font-size: clamp(2.2rem, 6.2vw, 2.7rem) !important;
+    line-height: 1.05 !important;
+  }
+
+  .credential-modal[open],
+  .evidence-modal[open] {
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content {
+    padding-inline: 15px !important;
+  }
+
+  .hero-identity-lockup {
+    transform: scale(.94);
+    transform-origin: left center;
+  }
+
+  .hero-visual {
+    width: calc(100% - 30px) !important;
+    margin: 8px 15px 0 !important;
+    border-radius: 18px !important;
+  }
+
+  .hero-name {
+    font-size: clamp(3rem, 14.7vw, 4.2rem) !important;
+    line-height: .88 !important;
+  }
+
+  .hero-hook {
+    font-size: clamp(1.38rem, 6.3vw, 1.9rem) !important;
+    line-height: 1.16 !important;
+  }
+
+  .hero-lead {
+    font-size: 1rem !important;
+  }
+
+  .hero-actions .button {
+    min-height: 52px !important;
+  }
+
+  .section-heading h2 {
+    text-wrap: balance;
+  }
+
+  .section-heading h2,
+  .console-heading h2 {
+    font-size: clamp(2.05rem, 8.4vw, 2.45rem) !important;
+  }
+
+  .section-heading > span,
+  .console-heading > span {
+    font-size: 1rem !important;
+    line-height: 1.65 !important;
+  }
+
+  .contact-panel h2 {
+    font-size: clamp(2.05rem, 8.5vw, 2.4rem) !important;
+  }
+
+  .credential-modal[open],
+  .evidence-modal[open] {
+    width: calc(100vw - 12px) !important;
+    max-height: calc(100svh - 12px) !important;
+    padding-inline: 10px !important;
+    border-radius: 18px !important;
+  }
+
+  .credential-modal > img,
+  .evidence-modal-media {
+    height: min(48svh, 430px) !important;
+  }
+
+  .evidence-modal-media .evidence-modal-nav,
+  .credential-modal-nav {
+    width: 48px !important;
+    height: 52px !important;
+  }
+}
+
+/* Phone hero reading order: identity first, portrait second. The mobile
+   content wrapper intentionally uses display:contents in the preserved v1.5
+   system, so these explicit orders prevent the broader tablet rule from
+   placing the portrait between the role label and the person's name. */
+@media (max-width: 780px) {
+  .hero-identity-lockup { order: 1 !important; }
+  .hero-kicker { order: 2 !important; }
+  .hero-name { order: 3 !important; }
+  .hero-visual { order: 4 !important; }
+  .hero-hook { order: 5 !important; }
+  .hero-lead { order: 6 !important; }
+  .hero-actions { order: 7 !important; }
+  .hero-proof-mini { order: 8 !important; }
+  .availability { order: 9 !important; }
+}
+
+/* Tablet widths otherwise place the portrait after the entire text column.
+   A restrained two-column composition keeps the existing artwork visible in
+   the first screen without removing or rewriting any hero content. */
+@media (min-width: 781px) and (max-width: 900px) and (min-height: 621px) {
+  .hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr) !important;
+    align-items: start !important;
+    gap: 10px !important;
+    padding: 88px 14px 22px !important;
+  }
+
+  .hero-content {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    padding: 18px 12px 0 !important;
+  }
+
+  .hero-visual {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5 !important;
+    margin: 14px 0 0 !important;
+    align-self: start !important;
+  }
+
+  #hero-portrait {
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+}
+
+/* Compact landscape devices need the portrait in the first screen. This only
+   changes composition at short landscape heights; colors, artwork and content
+   remain exactly the same. */
+@media (min-width: 700px) and (max-width: 900px) and (max-height: 620px) and (orientation: landscape) {
+  .hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr) !important;
+    align-items: center !important;
+    min-height: calc(100svh - 64px) !important;
+    padding: 72px 14px 18px !important;
+  }
+
+  .hero-content {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    padding: 12px 16px !important;
+  }
+
+  .hero-visual {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+    margin: 0 !important;
+  }
+
+  .hero-proof-mini,
+  .availability-strip {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .motion-card {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media print {
+  .site-header, .scroll-progress, .ambient-node, .section-flow { display: none !important; }
+  body { color: #111 !important; background: #fff !important; }
+  .section, .hero { break-inside: avoid; }
+}
+
+/* v1.5 final editorial rhythm — compact, readable and consistent. */
+:root {
+  --editorial-section-space: clamp(62px, 4.4vw, 72px);
+  --editorial-reading-width: 68ch;
+}
+
+body,
+button,
+input,
+textarea { font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important; }
+
+h1, h2, h3,
+.hero-name,
+.hero-hook,
+.module-card b,
+.experience-card h3,
+.project-card h3 {
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif !important;
+}
+
+.section {
+  padding-top: var(--editorial-section-space) !important;
+  padding-bottom: var(--editorial-section-space) !important;
+}
+
+.module-console {
+  padding-top: var(--editorial-section-space) !important;
+  padding-bottom: var(--editorial-section-space) !important;
+}
+
+.section-heading {
+  margin-bottom: clamp(34px, 3.4vw, 50px) !important;
+}
+
+.section-heading.split-heading,
+.console-heading { max-width: none !important; }
+
+.reveal,
+.section-heading.reveal { transform: none !important; }
+
+.eyebrow {
+  min-height: 0 !important;
+  margin-bottom: 12px !important;
+  font-size: clamp(.7rem, .75vw, .78rem) !important;
+  line-height: 1.35 !important;
+  letter-spacing: .12em !important;
+}
+
+.section-heading:not(.split-heading) {
+  max-width: 1080px !important;
+  text-align: left !important;
+}
+
+.section-heading:not(.split-heading) .eyebrow {
+  justify-content: flex-start !important;
+}
+
+.section-heading h2,
+.split-heading h2,
+.quality-copy h2 {
+  max-width: 15ch !important;
+  font-size: clamp(2.5rem, 3.25vw, 3.15rem) !important;
+  font-weight: 620 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.042em !important;
+  text-align: left !important;
+  text-wrap: balance;
+}
+
+.section-heading:not(.split-heading) > p:last-child {
+  max-width: var(--editorial-reading-width) !important;
+  margin-left: 0 !important;
+  text-align: left !important;
+}
+
+.split-heading {
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, .72fr) !important;
+  gap: clamp(36px, 4.5vw, 68px) !important;
+  align-items: end !important;
+}
+
+.split-heading > p,
+.quality-copy > p,
+.console-heading > p {
+  max-width: 48ch !important;
+  font-size: 1.05rem !important;
+  line-height: 1.68 !important;
+}
+
+.console-heading {
+  grid-template-columns: 150px minmax(0, 1.25fr) minmax(280px, .62fr) !important;
+  gap: clamp(30px, 3vw, 48px) !important;
+  align-items: center !important;
+  margin-bottom: clamp(34px, 3vw, 46px) !important;
+}
+
+.console-heading h2 {
+  max-width: 15ch !important;
+  font-size: clamp(2.5rem, 3.25vw, 3.15rem) !important;
+  font-weight: 620 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.042em !important;
+}
+
+.console-heading > span {
+  align-self: center !important;
+  font-size: .68rem !important;
+  line-height: 1.55 !important;
+}
+
+.hero-content {
+  max-width: min(700px, 51vw) !important;
+}
+
+.hero-name {
+  max-width: 690px !important;
+  font-size: clamp(4rem, 5.65vw, 6.5rem) !important;
+  line-height: .82 !important;
+}
+
+.hero-hook {
+  max-width: 21ch !important;
+  font-size: clamp(1.8rem, 2.1vw, 2.05rem) !important;
+  font-weight: 610 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.035em !important;
+}
+
+.hero-lead {
+  max-width: 60ch !important;
+  font-size: clamp(1rem, 1.05vw, 1.08rem) !important;
+  line-height: 1.68 !important;
+}
+
+.contact-panel h2 {
+  max-width: 15ch !important;
+  font-size: clamp(2.55rem, 3.3vw, 3rem) !important;
+  font-weight: 620 !important;
+  line-height: 1.05 !important;
+}
+
+@media (max-width: 1100px) {
+  .console-heading {
+    grid-template-columns: 130px minmax(0, 1fr) minmax(260px, .65fr) !important;
+  }
+
+  .split-heading {
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  :root { --editorial-section-space: clamp(54px, 8vw, 68px); }
+
+  .console-heading,
+  .split-heading {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    align-items: start !important;
+  }
+
+  .console-heading > span,
+  .console-heading > p { grid-column: auto !important; }
+
+  .section-heading h2,
+  .split-heading h2,
+  .quality-copy h2,
+  .console-heading h2 {
+    max-width: 18ch !important;
+    font-size: clamp(2.1rem, 5.2vw, 2.5rem) !important;
+    line-height: 1.06 !important;
+  }
+
+  .split-heading > p,
+  .console-heading > p { max-width: 62ch !important; }
+
+  .hero-content { max-width: none !important; }
+}
+
+@media (max-width: 480px) {
+  :root { --editorial-section-space: 52px; }
+
+  .section-heading { margin-bottom: 30px !important; }
+
+  .section-heading h2,
+  .split-heading h2,
+  .quality-copy h2,
+  .console-heading h2 {
+    max-width: 100% !important;
+    font-size: clamp(1.85rem, 8vw, 2.15rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.035em !important;
+  }
+
+  .section-heading > p:last-child,
+  .split-heading > p,
+  .quality-copy > p,
+  .console-heading > p {
+    font-size: 1rem !important;
+    line-height: 1.62 !important;
+  }
+
+  .hero-name {
+    font-size: clamp(2.9rem, 13.7vw, 3.7rem) !important;
+    line-height: .88 !important;
+  }
+
+  .hero-hook {
+    max-width: 23ch !important;
+    font-size: clamp(1.3rem, 5.7vw, 1.55rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .hero-lead {
+    font-size: .98rem !important;
+    line-height: 1.64 !important;
+  }
+
+  .contact-panel h2 {
+    max-width: 100% !important;
+    font-size: clamp(1.95rem, 8.2vw, 2.25rem) !important;
+    line-height: 1.08 !important;
+  }
+}
+/* Arabic edition: purpose-built reading rhythm and supporting-evidence layout. */
+html[dir="rtl"] .credential-archive summary{
+  text-align:right;
+  gap:24px;
+}
+html[dir="rtl"] .credential-archive summary small{
+  text-transform:none;
+  letter-spacing:0;
+  font-size:.72rem;
+  line-height:1.8;
+}
+html[dir="rtl"] .credential-archive summary b{
+  font-family:"Noto Kufi Arabic",var(--font-head);
+  font-size:clamp(1rem,1.4vw,1.28rem);
+  line-height:1.75;
+}
+html[dir="rtl"] .pathway-grid{
+  direction:rtl;
+}
+html[dir="rtl"] .pathway-grid article{
+  position:relative;
+  padding:32px 34px 34px;
+  text-align:right;
+}
+html[dir="rtl"] .pathway-index{
+  display:inline-grid;
+  place-items:center;
+  min-width:36px;
+  height:28px;
+  padding-inline:8px;
+  border:1px solid rgba(21,213,238,.24);
+  border-radius:999px;
+  background:rgba(21,213,238,.07);
+  letter-spacing:.05em;
+}
+html[dir="rtl"] .pathway-grid h3{
+  margin:18px 0 14px;
+  font-family:"Noto Kufi Arabic",var(--font-head);
+  font-size:clamp(1rem,1.35vw,1.22rem);
+  line-height:1.7;
+}
+html[dir="rtl"] .pathway-grid ul{
+  margin:0;
+  padding:0 1.25rem 0 0;
+  font-size:clamp(.82rem,1vw,.94rem);
+  line-height:2;
+}
+html[dir="rtl"] .pathway-grid li{
+  padding-right:.2rem;
+  padding-left:0;
+}
+html[dir="rtl"] .pathway-note{
+  text-align:right;
+  padding:20px 34px;
+  font-size:.78rem;
+  line-height:1.9;
+}
+html[dir="rtl"] :where(.section-heading,.split-heading,.range-intro,.story-copy,.experience-copy,.project-copy,.quality-copy,.recommendation-card,.cv-primary,.cv-request,.contact-copy,.skill-group,.language-card){
+  text-align:right;
+}
+html[dir="rtl"] :where(.section-heading h2,.split-heading h2,.range-intro h3,.story-quote,.project-copy h3,.quality-copy h2,.contact-copy h2,.recommendation-card blockquote,.cv-primary h3,.cv-request h3){
+  font-family:"Noto Kufi Arabic",var(--font-head);
+  letter-spacing:0!important;
+  text-wrap:balance;
+}
+html[dir="rtl"] :where(.experience-copy p,.project-copy p,.quality-copy p,.recommendation-card p,.cv-primary p,.cv-request p,.contact-copy p,.story-copy p){
+  max-width:62ch;
+  line-height:2!important;
+}
+html[dir="rtl"] :where(.eyebrow,.credential-type,.cv-badge,.cv-request-kicker,.language-level){
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+html[dir="rtl"] :where(.hero-actions,.cv-actions,.contact-actions,.recommendation-links,.project-tags,.experience-tags,.credential-filters,.capability-legend){
+  direction:rtl;
+}
+html[dir="rtl"] :where(.button,.text-link,.project-card>a,.recommendation-links a,.cv-actions a,.cv-request>a){
+  font-family:"Noto Kufi Arabic",var(--font-body);
+}
+html[dir="rtl"] :where(.project-points,.experience-copy ul,.quality-list,.cv-variants){
+  padding-right:1.2rem;
+  padding-left:0;
+}
+html[dir="rtl"] .language-card{
+  direction:rtl;
+}
+html[dir="rtl"] .language-code{
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+html[dir="rtl"] .skill-group{
+  align-content:start;
+}
+html[dir="rtl"] .skill-group h3{
+  font-family:"Noto Kufi Arabic",var(--font-head);
+  line-height:1.7;
+}
+html[dir="rtl"] .credential-card{
+  text-align:right;
+}
+html[dir="rtl"] .credential-card :where(.credential-type,b,small){
+  display:block;
+  width:100%;
+  text-align:right;
+}
+@media (max-width:700px){
+  html[dir="rtl"] .credential-archive summary{padding:18px 20px;min-height:84px}
+  html[dir="rtl"] .pathway-grid article{padding:26px 22px 28px}
+  html[dir="rtl"] .pathway-grid h3{font-size:1.02rem}
+  html[dir="rtl"] .pathway-grid ul{font-size:.84rem;line-height:1.95}
+  html[dir="rtl"] .pathway-note{padding:18px 22px;font-size:.74rem}
+  html[dir="rtl"] :where(.section-heading h2,.split-heading h2,.quality-copy h2,.contact-copy h2){line-height:1.38!important}
+  html[dir="rtl"] :where(.hero-actions,.cv-actions,.contact-actions){gap:12px}
+}
